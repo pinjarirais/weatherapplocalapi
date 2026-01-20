@@ -24,7 +24,7 @@ interface HistoryRecord {
   created_at: string;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+//const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
@@ -38,7 +38,7 @@ function App() {
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/weather?city=${encodeURIComponent(city)}`);
+      const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
       const result = await response.json();
 
       // console.log("result >>>>>>", result)
@@ -63,7 +63,7 @@ function App() {
 
   const fetchHistory = async (city: string) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/history?city=${encodeURIComponent(city)}`);
+      const response = await fetch(`/api/history?city=${encodeURIComponent(city)}`);
       const result = await response.json();
 
       console.log("result >>>>>>", result.history)
